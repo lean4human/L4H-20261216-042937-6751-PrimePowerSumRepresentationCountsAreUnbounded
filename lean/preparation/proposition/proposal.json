@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $k\\ge 2$ and each natural number $n$",
+      "id": "exponent-and-input-domain",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k →\n  Filter.limsup\n    (fun n : ℕ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{i=1}^{k} p_i^{k}=n.$$",
+      "id": "summand-count-and-power",
+      "lean_fragment": "P.card = k ∧ (∀ p ∈ P, Nat.Prime p) ∧ n = (P.map (fun p => p ^ k)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $p_i$ is a prime.",
+      "id": "primality",
+      "lean_fragment": "(∀ p ∈ P, Nat.Prime p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "允许重复。两种表示的素数多重集相同时，只计一次。",
+      "id": "unordered-representation-count",
+      "lean_fragment": "({P : Multiset ℕ |\n        P.card = k ∧ (∀ p ∈ P, Nat.Prime p) ∧ n = (P.map (fun p => p ^ k)).sum}\n        : Set (Multiset ℕ)).encard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否对每个 $k\\ge 2$ 都有\n$$\\limsup_{n\\to\\infty} f_k(n)=+\\infty?$$",
+      "id": "universal-limsup",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k →\n  Filter.limsup\n    (fun n : ℕ =>\n      ({P : Multiset ℕ |\n        P.card = k ∧ (∀ p ∈ P, Nat.Prime p) ∧ n = (P.map (fun p => p ^ k)).sum}\n        : Set (Multiset ℕ)).encard)\n    Filter.atTop = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，对每个 $k\\ge 2$ 以及任意自然数 $B$ 和 $N$，存在自然数 $n\\ge N$，使得 $f_k(n)\\ge B$。这里的 $n$ 可以依赖于 $k$、$B$ 和 $N$。",
+      "id": "tail-thresholds",
+      "lean_fragment": "Filter.limsup\n    (fun n : ℕ =>\n      ({P : Multiset ℕ |\n        P.card = k ∧ (∀ p ∈ P, Nat.Prime p) ∧ n = (P.map (fun p => p ^ k)).sum}\n        : Set (Multiset ℕ)).encard)\n    Filter.atTop = ⊤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4fa5d39aeac0f4e1a97a20b5b9a9dca1a3a02f2f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts prime multisets, allowing repeated primes. For each fixed number of summands, a multiset has at most the factorial of that number of orderings. Forgetting the order therefore preserves unboundedness, including when the input is restricted to any tail.",
+      "credit": "Paul Erdős proved the square case in 1937 and reported an unpublished proof of the cubic case in 1965. Kenta Kitamura gives a Lean proof for cubes. Yukai Wang and Xu Zhang prove the cubic case and give a lower bound of two representations for infinitely many sums of four distinct prime fourth powers.",
+      "motivation": "The question asks whether integers with arbitrarily many representations as sums of prime powers occur arbitrarily far out. For every fixed exponent of at least two, the number of terms equals that exponent.",
+      "statement": "For each natural number $k\\ge 2$ and each natural number $n$, let $f_k(n)$ be the number of representations\n$$\\sum_{i=1}^{k} p_i^{k}=n.$$\nEach $p_i$ is a prime. Repeated primes are allowed, and two representations count as the same when the primes agree as multisets.\n\nIs it true that for every $k\\ge 2$,\n$$\\limsup_{n\\to\\infty} f_k(n)=+\\infty?$$",
+      "title": "Unbounded representation counts for sums of prime powers (Erdős Problem 979)"
+    },
+    "zh": {
+      "contribution": "Lean 目标按素数多重集计数，允许同一素数重复。项数固定时，每个多重集对应的有序排列数至多为项数的阶乘。因此忽略排列后，表示次数在任意整数尾部仍满足等价的无界条件。",
+      "credit": "Paul Erdős 于 1937 年证明平方情形，并于 1965 年报告立方情形的未刊证明。Kenta Kitamura 给出立方情形的 Lean 证明。王与张证明立方情形，并给出无穷多个整数分别有至少两种互异素数四次幂和表示的结果。",
+      "motivation": "题目问，能否在任意大的整数中找到表示次数任意多的素数幂和。每次固定一个至少为二的指数，求和的项数等于该指数。",
+      "statement": "对每个自然数 $k\\ge 2$ 和每个自然数 $n$，设 $f_k(n)$ 为满足\n$$\\sum_{i=1}^{k} p_i^{k}=n$$\n的表示次数。每个 $p_i$ 都是素数，允许重复。两种表示的素数多重集相同时，只计一次。\n\n是否对每个 $k\\ge 2$ 都有\n$$\\limsup_{n\\to\\infty} f_k(n)=+\\infty?$$",
+      "title": "素数幂和表示次数的无界性（埃尔德什问题 979）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-042937-6751-PrimePowerSumRepresentationCountsAreUnbounded",
+  "review_scope": {
+    "boundary_cases": "k = 2 is included and k = 0 or 1 is excluded by the implication. n = 0 has no representations, repeated primes including 2 are permitted, and k = 2 with n = 8 has the multiset of two copies of 2.",
+    "correspondence": {
+      "conclusion": "For every such k, the limsup of the multiset counts along n tending to infinity is infinite.",
+      "correspondence": "The representation equation and cardinality constrain the same positions. Each unordered solution has between one and k! ordered representatives, so both conventions give equivalent tail-unboundedness.",
+      "definitions": "The count is the number of multisets P of natural numbers having cardinality k, all prime members and sum of k-th powers equal to n. Repetitions retain their multiplicities.",
+      "hypotheses": "k is a natural number at least two. n ranges over the natural numbers, and every one of the k bases is prime.",
+      "reviewer": "site-review-6wkwXr5Bk6y2cMC7x56cfrzW6FbJlUjzmurN_bZEpqM",
+      "scope": "The frozen target quantifies over all k ≥ 2. The 1937 result concerns k = 2, the pinned Lean theorem concerns k = 3, and the 2026 preprint proves the cubic case and gives a lower bound for k = 4.",
+      "source_statement": "1965 chapter, section 7, printed page 224 (PDF page 30), defines the number of solutions to the sum of k prime k-th powers and reports the square and cubic cases. Erdős Problems no. 979 states the question for every k ≥ 2."
+    },
+    "dependencies": "The frozen target imports Mathlib for primality, multiset cardinality and sums, Set.encard, and Filter.limsup. The historical and recent special cases provide context for the reviewed proposition.",
+    "domains": "Both k and n have Lean type ℕ. The representations are multisets of natural-number primes, and their extended cardinalities have type ℕ∞.",
+    "nonvacuity": "For any fixed admissible k, k copies of any prime p give a representation at n = k · p^k. There are arbitrarily large such n and the question requires arbitrarily high multiplicity of representations.",
+    "preparer": "site-publication-4fa5d39aeac0f4e1a97a20b5b9a9dca1a3a02f2f",
+    "reviewer": "site-review-6wkwXr5Bk6y2cMC7x56cfrzW6FbJlUjzmurN_bZEpqM",
+    "source_sha256": "475f39740d9c28dace291439df73315e1715a4bfc709f7df73e27a3b5151584c",
+    "target_digest": "3d9557b4541fa1b49329aee94431b566ab4e0419fd4d99fedd5eaa5598a29306"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "1965 chapter, section 7, printed page 224 (PDF page 30), the displayed equation after the definition of the representation count and the paragraph on known cases. Erdős Problems no. 979 states the universal question explicitly.",
+    "path": "README.md",
+    "prior_credit": "Erdős proved the square case in 1937 and reported an unpublished proof of the cubic case in 1965. Kenta Kitamura gives an independent Lean proof of the cubic case. The preprint by Yukai Wang and Xu Zhang gives a written cubic proof and a lower bound of two representations for infinitely many integers in the quartic case. The full question remains open in the cited index.",
+    "revision": "4fa5d39aeac0f4e1a97a20b5b9a9dca1a3a02f2f",
+    "sha256": "475f39740d9c28dace291439df73315e1715a4bfc709f7df73e27a3b5151584c"
+  },
+  "source_digest": "475f39740d9c28dace291439df73315e1715a4bfc709f7df73e27a3b5151584c",
+  "sources": {
+    "README.md": {
+      "sha256": "475f39740d9c28dace291439df73315e1715a4bfc709f7df73e27a3b5151584c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, 2 ≤ k →\n  Filter.limsup\n    (fun n : ℕ =>\n      ({P : Multiset ℕ |\n        P.card = k ∧ (∀ p ∈ P, Nat.Prime p) ∧ n = (P.map (fun p => p ^ k)).sum}\n        : Set (Multiset ℕ)).encard)\n    Filter.atTop = ⊤\n\n)\n",
+    "state": "preparing",
+    "target_digest": "3d9557b4541fa1b49329aee94431b566ab4e0419fd4d99fedd5eaa5598a29306"
+  },
+  "target_id": "proposition"
+}

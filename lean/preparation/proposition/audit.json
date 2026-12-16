@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The implication includes k = 2 and is vacuous for k = 0 and k = 1. The input n = 0 is permitted and has zero representations.",
+      "clause": "exponent-and-input-domain",
+      "conclusion": "For each admissible k the conclusion is the limsup statement for that fixed exponent.",
+      "definitions": "The numeral 2 is the inclusive lower bound for the exponent and ℕ is the domain of both k and n.",
+      "dependencies": "The index states the universal range. The natural-number filter in Lean supplies the direction of the limit.",
+      "hypotheses": "The implication assumes 2 ≤ k. It imposes no congruence, coprimality or primality condition on n.",
+      "nonvacuity": "The admissible exponent set contains every natural number from 2 onward and is infinite.",
+      "quantifiers": "The statement has an outer universal quantifier over k, and n ranges over all natural numbers in the counting function.",
+      "scope_and_credit": "The chapter gives a count with a free k and reports the first two cases. The index explicitly asks about every k ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated prime contributes one term for each occurrence. Reversing the sides of the equation preserves its solutions.",
+      "clause": "summand-count-and-power",
+      "conclusion": "Each of the k positions in the displayed sum contributes one k-th power to the multiset sum.",
+      "definitions": "P.card counts entries with multiplicity. Mapping p to p ^ k and summing gives the displayed sum of k terms.",
+      "dependencies": "Commutativity of natural-number addition makes the power sum well defined on a multiset.",
+      "hypotheses": "A representation must have exactly k prime entries and the sum of their k-th powers must equal n.",
+      "nonvacuity": "For each allowed k, taking k copies of 2 gives a representation of k · 2^k.",
+      "quantifiers": "For each fixed k and n the set ranges over all multisets P of natural numbers.",
+      "scope_and_credit": "The printed formula on page 224 places the same k above the summation sign and on the prime power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime 2 is permitted. The values 0, 1 and composite natural numbers are excluded as entries.",
+      "clause": "primality",
+      "conclusion": "Every tuple of primes satisfying the equation yields a multiset whose members meet the prime predicate.",
+      "definitions": "Nat.Prime is primality on the natural numbers, matching the positive integer primes in the problem.",
+      "dependencies": "Primality and membership are Mathlib definitions. Repetition preserves the truth of the predicate on each entry.",
+      "hypotheses": "Every entry of P must satisfy Nat.Prime. The predicates on cardinality and sum also apply.",
+      "nonvacuity": "For every admissible k the all-2 multiset satisfies the prime membership predicate.",
+      "quantifiers": "The Lean membership quantifier checks every value occurring among the k positions.",
+      "scope_and_credit": "The index explicitly states that the p_i are prime, matching the role of p_i in the surrounding chapter passage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A multiset with multiplicities m_p has k! divided by the product of m_p! list representatives. The bound still holds for k equal entries.",
+      "clause": "unordered-representation-count",
+      "conclusion": "The tuple-to-multiset map is surjective and each fiber has between 1 and k! tuples. Both counting conventions give the same tail-unboundedness claim.",
+      "definitions": "Multiset equality forgets order and retains multiplicities. Set.encard counts the solution multisets in ℕ∞.",
+      "dependencies": "Any summand in a representation is at most n, so there are finitely many choices at every n. The fiber bound is uniform in n for each fixed k.",
+      "hypotheses": "The exponent k is fixed for the count. No distinctness condition appears in the statement or in the set predicate.",
+      "nonvacuity": "The all-2 multiset contributes once at n = k · 2^k. An n with no representations contributes zero.",
+      "quantifiers": "All multisets satisfying the predicates at the given pair (k, n) are counted once.",
+      "scope_and_credit": "Page 224 and the index count solutions. The explicit choice to count multisets preserves their unboundedness question by the fiber bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limsup allows many zero counts. Each finite set of small n has a finite maximum count.",
+      "clause": "universal-limsup",
+      "conclusion": "For every admissible k, the supremum of the counts on every tail is infinite, so their infimum is ⊤.",
+      "definitions": "Set.encard yields an extended natural number and ⊤ is the infinite element of that ordered type.",
+      "dependencies": "This clause uses the characterization of limsup on ℕ∞ along atTop by the infimum of tail suprema.",
+      "hypotheses": "The sole outer hypothesis is 2 ≤ k. Each local count uses exactly k prime entries with repetitions allowed.",
+      "nonvacuity": "The atTop filter on ℕ has arbitrarily late nonempty tails. The condition requires arbitrarily high counts on every such tail.",
+      "quantifiers": "For every natural number k with 2 ≤ k, the limsup runs along the natural-number variable n.",
+      "scope_and_credit": "The k = 2 result and the k = 3 results settle those specializations. Wang and Zhang give limsup ≥ 2 for k = 4. The universal question is open in the index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B = 0 allows n = N since the count is nonnegative. N = 0 refers to the whole natural domain.",
+      "clause": "tail-thresholds",
+      "conclusion": "If some tail misses B > 0 then its counts are bounded by B − 1, giving finite limsup. Conversely, if every threshold is attained on every tail, each tail has supremum ⊤.",
+      "definitions": "B is a finite count threshold and N is the lower endpoint of a tail for n.",
+      "dependencies": "Nonempty cofinal tails of ℕ and the discreteness of finite extended naturals justify the equivalence.",
+      "hypotheses": "The set of counts on the tail is ordered in ℕ∞, where finite values are discrete and ⊤ exceeds each natural threshold.",
+      "nonvacuity": "A single finite count cannot witness every threshold at the same n. The manuscript correctly permits the witness to vary.",
+      "quantifiers": "Fix an admissible k and choose any natural bounds B and N. The existential witness n may depend on all three parameters.",
+      "scope_and_credit": "The assumptions sections of both languages spell out the limsup quantifiers. Their threshold statement is an equivalent form of the index question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3495bf3e44e852819deac01ff091cb77c8550e95c8301ca9c52a6e0056509ecc",
+  "repository": "lean4human/L4H-20261216-042937-6751-PrimePowerSumRepresentationCountsAreUnbounded",
+  "reviewer_operation": "site-review-6wkwXr5Bk6y2cMC7x56cfrzW6FbJlUjzmurN_bZEpqM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The provided scan at printed page 224 matches the public PDF at page 30 byte for byte. Its formula has k terms and exponent k. The following paragraph credits [41] for k = 2, reports the k = 3 proof as unpublished, and says “I can prove nothing for k > 3.” The index #content anchor gives the universal question explicitly. The 1937 reference directly opens Zbl 0016.20103, the review for volume 12, pp. 133–136. Wright states a lower bound exp(c log n/(log log n)^2) for representations of suitable n as p² + q², and the record identifies DOI 10.1112/jlms/s1-12.1.133. The pinned status entry dates the open status to 2025-08-31 and its formalized=yes flag to 2025-10-16. The pinned Lean theorem uses solutionSet n 3, whose set definition specializes the frozen target to k = 3. Wang and Zhang’s arXiv v1 Theorem 1.1 gives cubic unboundedness and Theorem 1.2 gives a lower bound of two at infinitely many integers in the quartic case. Both language versions reproduce the equation, primality, repetition, multiset equality, universal exponent and limsup condition. At fixed k each multiset has at most k! orderings, so a bound on one count on any tail gives a bound on the other. In ℕ∞ the limsup is the infimum of suprema over all natural-number tails. Therefore it is ⊤ exactly when, for every B and N, some n ≥ N attains a count at least B. The Chinese title, statement, source and assumptions match the frozen manuscript and admin record, and the form label is 开放问题.",
+  "source_digest": "475f39740d9c28dace291439df73315e1715a4bfc709f7df73e27a3b5151584c",
+  "target_id": "proposition"
+}
