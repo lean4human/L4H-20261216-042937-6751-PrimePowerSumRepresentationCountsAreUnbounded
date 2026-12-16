@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3d9557b4541fa1b49329aee94431b566ab4e0419fd4d99fedd5eaa5598a29306",
-      "source": {
-        "revision": "4fa5d39aeac0f4e1a97a20b5b9a9dca1a3a02f2f",
-        "path": "README.md",
-        "sha256": "475f39740d9c28dace291439df73315e1715a4bfc709f7df73e27a3b5151584c",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "1965 chapter, section 7, printed page 224 (PDF page 30), the displayed equation after the definition of the representation count and the paragraph on known cases. Erdős Problems no. 979 states the universal question explicitly.",
-        "prior_credit": "Erdős proved the square case in 1937 and reported an unpublished proof of the cubic case in 1965. Kenta Kitamura gives an independent Lean proof of the cubic case. The preprint by Yukai Wang and Xu Zhang gives a written cubic proof and a lower bound of two representations for infinitely many integers in the quartic case. The full question remains open in the cited index."
-      },
       "reading": {
         "en": {
           "statement": "For each natural number $k\\ge 2$ and each natural number $n$, let $f_k(n)$ be the number of representations\n$$\\sum_{i=1}^{k} p_i^{k}=n.$$\nEach $p_i$ is a prime. Repeated primes are allowed, and two representations count as the same when the primes agree as multisets.\n\nIs it true that for every $k\\ge 2$,\n$$\\limsup_{n\\to\\infty} f_k(n)=+\\infty?$$",
@@ -35,7 +23,43 @@
           "title": "素数幂和表示次数的无界性（埃尔德什问题 979）",
           "value": "形式化把幂指数与加数个数固定为同一个参数，并明确刻画任意大的整数中可以出现任意多种表示这一结论。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k = 2 is included and k = 0 or 1 is excluded by the implication. n = 0 has no representations, repeated primes including 2 are permitted, and k = 2 with n = 8 has the multiset of two copies of 2.",
+        "correspondence": {
+          "conclusion": "For every such k, the limsup of the multiset counts along n tending to infinity is infinite.",
+          "correspondence": "The representation equation and cardinality constrain the same positions. Each unordered solution has between one and k! ordered representatives, so both conventions give equivalent tail-unboundedness.",
+          "definitions": "The count is the number of multisets P of natural numbers having cardinality k, all prime members and sum of k-th powers equal to n. Repetitions retain their multiplicities.",
+          "hypotheses": "k is a natural number at least two. n ranges over the natural numbers, and every one of the k bases is prime.",
+          "reviewer": "site-review-6wkwXr5Bk6y2cMC7x56cfrzW6FbJlUjzmurN_bZEpqM",
+          "scope": "The frozen target quantifies over all k ≥ 2. The 1937 result concerns k = 2, the pinned Lean theorem concerns k = 3, and the 2026 preprint proves the cubic case and gives a lower bound for k = 4.",
+          "source_statement": "1965 chapter, section 7, printed page 224 (PDF page 30), defines the number of solutions to the sum of k prime k-th powers and reports the square and cubic cases. Erdős Problems no. 979 states the question for every k ≥ 2."
+        },
+        "dependencies": "The frozen target imports Mathlib for primality, multiset cardinality and sums, Set.encard, and Filter.limsup. The historical and recent special cases provide context for the reviewed proposition.",
+        "domains": "Both k and n have Lean type ℕ. The representations are multisets of natural-number primes, and their extended cardinalities have type ℕ∞.",
+        "evidence": {
+          "audit_sha256": "11c4a136433526751502d5f4592c30ee8a91b14f3dc658a05a7a39241db26568",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3495bf3e44e852819deac01ff091cb77c8550e95c8301ca9c52a6e0056509ecc"
+        },
+        "nonvacuity": "For any fixed admissible k, k copies of any prime p give a representation at n = k · p^k. There are arbitrarily large such n and the question requires arbitrarily high multiplicity of representations.",
+        "preparer": "site-publication-4fa5d39aeac0f4e1a97a20b5b9a9dca1a3a02f2f",
+        "reviewer": "site-review-6wkwXr5Bk6y2cMC7x56cfrzW6FbJlUjzmurN_bZEpqM",
+        "source_sha256": "475f39740d9c28dace291439df73315e1715a4bfc709f7df73e27a3b5151584c",
+        "target_digest": "3d9557b4541fa1b49329aee94431b566ab4e0419fd4d99fedd5eaa5598a29306"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "1965 chapter, section 7, printed page 224 (PDF page 30), the displayed equation after the definition of the representation count and the paragraph on known cases. Erdős Problems no. 979 states the universal question explicitly.",
+        "path": "README.md",
+        "prior_credit": "Erdős proved the square case in 1937 and reported an unpublished proof of the cubic case in 1965. Kenta Kitamura gives an independent Lean proof of the cubic case. The preprint by Yukai Wang and Xu Zhang gives a written cubic proof and a lower bound of two representations for infinitely many integers in the quartic case. The full question remains open in the cited index.",
+        "revision": "4fa5d39aeac0f4e1a97a20b5b9a9dca1a3a02f2f",
+        "sha256": "475f39740d9c28dace291439df73315e1715a4bfc709f7df73e27a3b5151584c"
+      },
+      "state": "ready",
+      "target_digest": "3d9557b4541fa1b49329aee94431b566ab4e0419fd4d99fedd5eaa5598a29306"
     }
   }
 }
